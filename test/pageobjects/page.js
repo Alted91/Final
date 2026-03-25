@@ -1,6 +1,22 @@
 class Page {
-    open(path) {
-        return browser.url(path);
+
+    async open(path) {
+        await browser.url(path);
+    }
+
+    async click(element) {
+        await element.waitForClickable();
+        await element.click();
+    }
+
+    async type(element, value) {
+        await element.waitForDisplayed();
+        await element.setValue(value);
+    }
+
+    async getText(element) {
+        await element.waitForDisplayed();
+        return element.getText();
     }
 }
 

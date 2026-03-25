@@ -24,10 +24,10 @@ class LoginPage extends Page {
 
 async login(username, password) {
     await this.username.waitForDisplayed();
-    await this.username.setValue(username);
+    await this.type(this.username, username);
 
     await this.password.setValue(password);
-    await this.loginBtn.click();
+    await this.click(this.loginBtn);
 }
 }
 
